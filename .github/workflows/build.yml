@@ -1,0 +1,31 @@
+name: Build Vision 4K Windows
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Extract source archive
+        shell: pwsh
+        run: Expand-Archive -Path vision4k-source.zip -DestinationPath . -Force
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build Windows installer
+        run: npm run dist
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vision-4K-Windows-installer
+          path: dist/*.exe
