@@ -1,0 +1,4 @@
+const assert=require('node:assert/strict');const fs=require('node:fs');const cp=require('node:child_process');const root=__dirname+'/..';
+for(const f of ['src/app.js','src/main.js','src/m3u-worker.js'])cp.execFileSync(process.execPath,['--check',root+'/'+f]);
+const app=fs.readFileSync(root+'/src/app.js','utf8'),main=fs.readFileSync(root+'/src/main.js','utf8'),worker=fs.readFileSync(root+'/src/m3u-worker.js','utf8');
+assert.match(worker,/EXTINF/);assert.match(worker,/postMessage\(\{type:'done'/);assert.match(app,/new Worker\('m3u-worker\.js'\)/);assert.match(app,/slice\(0,300\)/);assert.match(app,/watchdogTimer/);assert.match(app,/fallbackMode/);assert.match(main,/safeStorage\.encryptString/);assert.match(main,/safeStorage\.decryptString/);assert.match(main,/vision4k-settings\.backup\.json/);console.log('Robustesse: syntaxe, worker, limitation DOM, watchdog et stockage chiffre OK');

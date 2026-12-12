@@ -1,0 +1,50 @@
+{
+  "name": "vision4k-windows",
+  "version": "0.5.0",
+  "description": "Lecteur IPTV Windows Vision 4K Pro avec Live, Films, Séries, favoris, historique et Xtream Codes",
+  "main": "src/main.js",
+  "author": "Vision 4K",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "dist:portable": "electron-builder --win portable",
+    "test": "node tests/robustness.test.js"
+  },
+  "dependencies": {
+    "hls.js": "^1.5.17"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.vision4k.player",
+    "productName": "Vision 4K Windows",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "node_modules/hls.js/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Vision 4K Windows"
+    }
+  }
+}
